@@ -1,0 +1,49 @@
+# Dependencies / build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Playwright / BDD generated artifacts
+.features-gen/
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+coverage/
+
+# Reports
+reports/
+allure-results/
+allure-report/
+
+# Secrets & environment — only the documented template is committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Auth / storage state (contains live session cookies)
+.auth/
+.playwright/
+
+# Local-only overrides
+docker-compose.override.yml
+.claude/settings.local.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.history/
+.vscode/*
+!.vscode/extensions.json

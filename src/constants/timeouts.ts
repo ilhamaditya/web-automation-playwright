@@ -1,0 +1,7 @@
+export const TIMEOUTS = {
+  ACTION: 10_000,
+  NAVIGATION: 30_000,
+  ASSERTION: 5_000,
+  TEST: 60_000,
+  API_REQUEST: 15_000,
+} as const;

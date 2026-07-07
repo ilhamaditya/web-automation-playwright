@@ -1,0 +1,37 @@
+services:
+  # Test runner. Source is baked into the image (CI parity); only reports
+  # are exported back to the host via the volume below.
+  #
+  #   docker compose run --rm tests               # full suite
+  #   docker compose run --rm tests test:smoke    # any npm script
+  tests:
+    build:
+      context: .
+    image: web-automation-playwright:local
+    # Chromium crashes with the default 64MB /dev/shm; host IPC is the
+    # officially recommended fix for Playwright in Docker.
+    ipc: host
+    init: true
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CI: 'true'
+      HEADLESS: 'true'
+    volumes:
+      - ./reports:/app/reports
+
+  # Live Allure report server (opt-in):
+  #   docker compose --profile report up -d allure
+  # Watches allure-results and serves the generated report on :5050.
+  allure:
+    profiles: ['report']
+    image: frankescobar/allure-docker-service:2.27.0
+    environment:
+      CHECK_RESULTS_EVERY_SECONDS: 5
+      KEEP_HISTORY: 1
+    ports:
+      - '5050:5050'
+    volumes:
+      - ./reports/allure-results:/app/allure-results
+      - ./reports/allure-report:/app/default-reports

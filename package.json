@@ -1,0 +1,76 @@
+{
+  "name": "automation-architecture-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise-grade Playwright + TypeScript + Cucumber (Gherkin BDD) automation framework",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "bddgen": "bddgen",
+    "pretest": "npm run bddgen",
+    "test": "playwright test",
+    "test:smoke": "npm run bddgen -- --tags \"@smoke\" && playwright test --grep-invert @api",
+    "test:regression": "npm run bddgen -- --tags \"@regression\" && playwright test --grep-invert @api",
+    "test:api": "npm run bddgen -- --tags \"@api\" && playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "report:html": "playwright show-report reports/html-report",
+    "report:allure:generate": "allure generate reports/allure-results --clean -o reports/allure-report",
+    "report:allure:open": "allure open reports/allure-report",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "clean": "rm -rf .features-gen reports test-results playwright-report",
+    "docker:build": "docker compose build tests",
+    "docker:test": "docker compose run --rm tests",
+    "docker:report": "docker compose --profile report up -d allure"
+  },
+  "lint-staged": {
+    "*.ts": [
+      "eslint --fix --max-warnings=0",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml,mjs}": [
+      "prettier --write"
+    ]
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "cucumber",
+    "bdd",
+    "automation",
+    "e2e"
+  ],
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.0",
+    "allure-commandline": "^2.43.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-playwright": "^2.10.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "playwright-bdd": "^9.2.0",
+    "prettier": "^3.9.4",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.63.0"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.9.0",
+    "allure-playwright": "^3.10.2",
+    "dotenv": "^17.4.2",
+    "winston": "^3.19.0",
+    "zod": "^4.4.3"
+  }
+}
